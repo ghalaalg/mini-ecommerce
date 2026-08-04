@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ProductCard from "./ProductCard";
 
 type Product = {
   id: string;
@@ -47,23 +48,7 @@ function ProductList() {
       }}
     >
       {products.map((product) => (
-        <div
-          key={product.id}
-          style={{
-            border: "1px solid #eee",
-            padding: "12px",
-            borderRadius: "8px",
-          }}
-        >
-          <img
-            src={product.image}
-            alt={product.name}
-            style={{ width: "100%", height: "150px", objectFit: "cover" }}
-          />
-          <h3>{product.name}</h3>
-          <p>{product.category}</p>
-          <p>${(product.priceCents / 100).toFixed(2)}</p>
-        </div>
+        <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );
