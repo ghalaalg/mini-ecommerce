@@ -1,5 +1,5 @@
 // specific fetching for prodect details  by the page params
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 type Product = {
@@ -46,6 +46,7 @@ function ProductDetailsPage() {
 
   return (
     <div style={{ maxWidth: "600px", margin: "0 auto", padding: "24px" }}>
+      <Link to="/">Back to Products</Link>
       <img
         src={product.image}
         alt={product.name}

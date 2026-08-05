@@ -21,10 +21,8 @@ function ProductList() {
     )
       .then((response) => response.json())
       .then((data) => {
-        setTimeout(() => {
-          setProducts(data);
-          setLoading(false);
-        }, 2000);
+        setProducts(data);
+        setLoading(false);
       })
       .catch(() => {
         setError(true);
@@ -51,7 +49,7 @@ function ProductList() {
       {products.map((product) => (
         <Link
           key={product.id}
-          to={"/product/${product.id}"}
+          to={`/product/${product.id}`}
           style={{ textDecoration: "none", color: "inherit" }}
         >
           <ProductCard product={product} />
