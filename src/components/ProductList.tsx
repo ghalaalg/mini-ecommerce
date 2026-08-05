@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import ProductCard from "./ProductCard";
 
 type Product = {
@@ -48,7 +49,13 @@ function ProductList() {
       }}
     >
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <Link
+          key={product.id}
+          to={"/product/${product.id}"}
+          style={{ textDecoration: "none", color: "inherit" }}
+        >
+          <ProductCard product={product} />
+        </Link>
       ))}
     </div>
   );
