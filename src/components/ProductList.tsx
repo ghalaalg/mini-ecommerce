@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "./ProductCard";
+import { style } from "../styles";
 
 type Product = {
   id: string;
@@ -31,30 +32,26 @@ function ProductList() {
   }, []);
 
   if (loading) {
-    return <p>Loading...</p>;
+    return <p style={style.centered}>Loading...</p>;
   }
 
   if (error) {
-    return <p>Something went wrong</p>;
+    return <p style={style.centered}>Something went wrong</p>;
   }
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(4, 1fr)",
-        gap: "20px",
-      }}
-    >
-      {products.map((product) => (
-        <Link
-          key={product.id}
-          to={`/product/${product.id}`}
-          style={{ textDecoration: "none", color: "inherit" }}
-        >
-          <ProductCard product={product} />
-        </Link>
-      ))}
+    <div style={style.page}>
+      <div style={style.grid}>
+        {products.map((product) => (
+          <Link
+            key={product.id}
+            to={`/product/${product.id}`}
+            style={{ textDecoration: "none", color: "inherit" }}
+          >
+            <ProductCard product={product} />
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

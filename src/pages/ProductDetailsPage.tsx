@@ -1,6 +1,7 @@
 // specific fetching for prodect details  by the page params
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { style } from "../styles";
 
 type Product = {
   id: string;
@@ -37,28 +38,27 @@ function ProductDetailsPage() {
       });
   }, [id]);
   if (loading) {
-    return <p>Loading...</p>;
+    return <p style={style.centered}>Loading...</p>;
   }
 
   if (error || !product) {
-    return <p>Something went wrong</p>;
+    return <p style={style.centered}>Something went wrong</p>;
   }
 
   return (
-    <div style={{ maxWidth: "600px", margin: "0 auto", padding: "24px" }}>
-      <Link to="/">Back to Products</Link>
-      <img
-        src={product.image}
-        alt={product.name}
-        style={{ width: "100%", height: "300px", objectFit: "cover" }}
-      />
-      <h1>{product.name}</h1>
-      <p>{product.category}</p>
-      <p>
+    <div style={style.detailsWrapper}>
+      <Link to="/" style={style.backLink}>
+        Back to Products
+      </Link>
+      <img src={product.image} alt={product.name} style={style.detailsImage} />
+      <p style={style.detailsCategory}>{product.category}</p>
+
+      <h1 style={style.detailsTitle}>{product.name}</h1>
+      <p style={style.cardRating}>
         ⭐ {product.rating.stars} ({product.rating.count})
       </p>
-      <p>${(product.priceCents / 100).toFixed(2)}</p>
-      <p>{product.description}</p>
+      <p style={style.detailsPrice}>${(product.priceCents / 100).toFixed(2)}</p>
+      <p style={style.detailsDescription}>{product.description}</p>
     </div>
   );
 }
