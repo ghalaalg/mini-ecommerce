@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
+import { style } from "../styles";
 
 function NavBar() {
   return (
-    <nav style={{ padding: "16px", borderBottom: "1px solid #eee" }}>
-      <Link to="/" style={{ textDecoration: "none", fontWeight: "bold" }}>
+    <nav style={style.navbar}>
+      <Link to="/" style={style.navLink}>
         Home
       </Link>
     </nav>

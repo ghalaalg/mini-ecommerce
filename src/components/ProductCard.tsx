@@ -1,3 +1,5 @@
+import { style, categoryColors } from "../styles";
+
 type Product = {
   id: string;
   image: string;
@@ -7,18 +9,18 @@ type Product = {
 };
 
 function ProductCard({ product }: { product: Product }) {
+  const categoryColor = categoryColors[product.category] || "#6b7280";
+
   return (
-    <div
-      style={{ border: "1px solid #eee", padding: "12px", borderRadius: "8px" }}
-    >
-      <img
-        src={product.image}
-        alt={product.name}
-        style={{ width: "100%", height: "150px", objectFit: "cover" }}
-      />
-      <h3>{product.name}</h3>
-      <p>{product.category}</p>
-      <p>${(product.priceCents / 100).toFixed(2)}</p>
+    <div style={style.card} className="product-card">
+      <div style={style.cardImageWrap}>
+        <img src={product.image} alt={product.name} style={style.cardImage} />
+      </div>
+      <p style={{ ...style.cardCategory, color: categoryColor }}>
+        {product.category}
+      </p>
+      <h3 style={style.cardTitle}>{product.name}</h3>
+      <p style={style.cardPrice}>${(product.priceCents / 100).toFixed(2)}</p>
     </div>
   );
 }
