@@ -128,6 +128,26 @@ export const style = {
     color: "#9ca3af",
     fontSize: "16px",
   },
+  filterRow: {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "10px",
+  marginBottom: "24px",
+},
+filterButton: {
+  padding: "8px 16px",
+  borderRadius: "999px",
+  border: "1px solid #e5e7eb",
+  backgroundColor: "#fff",
+  color: "#374151",
+  fontSize: "13px",
+  cursor: "pointer",
+},
+filterButtonActive: {
+  backgroundColor: "#6366f1",
+  color: "#fff",
+  border: "1px solid #6366f1",
+},
 
 
 } as const;
